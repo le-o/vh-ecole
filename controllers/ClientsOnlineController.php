@@ -137,6 +137,8 @@ class ClientsOnlineController extends CommonController
                 $model->informations .= '<br />'.Yii::t('app', 'Salle concernée') . ': ' . $modelCours->fkSalle->nom;
                 if (Yii::$app->params['coursRegulie'] == $modelCours->fk_type) {
                     $clientAuto = true;
+                } elseif ($modelCours->fk_nom == Yii::$app->params['geburtstag']) {
+                    $model->setScenario('geburtstag');
                 }
             } else {
                 $model->fk_cours = null;
