@@ -211,7 +211,7 @@ class CommonController extends Controller
                 [implode(', ', $noms), '', ''],
                 $content);
         }
-        
+
         if (isset($mail['keyForMail']) && !empty($mail['keyForMail'])) {
             $indexs = explode('|', $mail['keyForMail']);
             if ('d' == $indexs[0]) {
