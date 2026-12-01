@@ -211,7 +211,7 @@ class CommonController extends Controller
                 [implode(', ', $noms), '', ''],
                 $content);
         }
-        
+
         if (isset($mail['keyForMail']) && !empty($mail['keyForMail'])) {
             $indexs = explode('|', $mail['keyForMail']);
             if ('d' == $indexs[0]) {
@@ -282,7 +282,10 @@ class CommonController extends Controller
         
         if (isset($emails) && !empty($emails)) {
             $from = $setFrom ?? Yii::$app->params['adminEmails'][Yii::$app->language];
-            $mailer = ($from === Yii::$app->params['anniversaireEmail']) ? Yii::$app->maileranniversaire : Yii::$app->mailer;
+            if (isset($myCours) && Yii::$app->params['baltschieder'] == $myCours->fk_salle) {
+                $from = Yii::$app->params['adminEmails'][Yii::$app->language];
+            }
+            $mailer = (is_null($setFrom)) ? Yii::$app->mailer : Yii::$app->maileranniversaire;
             if ($public || count($originEmails) == 1) {
                 $message = $mailer->compose()
                     ->setFrom($from)

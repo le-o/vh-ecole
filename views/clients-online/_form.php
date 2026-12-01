@@ -62,10 +62,10 @@ $this->registerJs('
         <div class="col-sm-1">
             <?= $form->field($model, 'numeroRue')->textInput(['maxlength' => true]) ?>
         </div>
-        <div class="col-sm-1">
+        <div class="col-sm-2">
             <?= $form->field($model, 'npa')->textInput(['maxlength' => true]) ?>
         </div>
-        <div class="col-sm-3">
+        <div class="col-sm-2">
             <?= $form->field($model, 'localite')->textInput(['maxlength' => true]) ?>
         </div>
         <div class="col-sm-2">
